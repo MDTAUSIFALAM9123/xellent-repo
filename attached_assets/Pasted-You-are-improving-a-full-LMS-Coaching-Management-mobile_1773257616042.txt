@@ -1,0 +1,363 @@
+You are improving a full LMS / Coaching Management mobile app built with Expo React Native and Expo Router.
+
+The project already has authentication and a Neon Postgres database connected. Your task is to redesign the UI, improve navigation, implement course enrollment, payment verification, attendance, analytics and performance improvements.
+
+Tech Stack:
+Expo React Native
+Expo Router
+TanStack React Query
+Expo Notifications
+Neon Postgres Database
+
+---
+
+1. Fix Bottom Navigation
+
+Reduce bottom navigation to only 4 tabs:
+
+Home
+My Courses
+Classes
+Profile
+
+Move other features (Fees, Attendance, Batches, Teachers) into the Profile screen menu.
+
+---
+
+2. Profile Screen Menu
+
+Create a clean list menu with icons:
+
+Edit Profile
+Fees
+Attendance
+Batches
+Teachers
+Logout
+
+Each item must include:
+
+Icon
+Title
+Arrow icon on right
+
+---
+
+3. Fix Missing Icons
+
+Use Ionicons:
+
+Batches → layers-outline
+Teachers → person-outline
+Attendance → calendar-outline
+Fees → card-outline
+
+---
+
+4. Admin Dashboard Quick Actions
+
+Redesign quick actions using a modern grid layout (2 columns).
+
+Cards:
+
+Students
+Teachers
+Courses
+Batches
+Attendance
+Fees
+
+Each card should have:
+
+Icon
+Title
+Subtitle
+Rounded corners
+Soft shadow
+Proper padding
+
+---
+
+5. Student Courses Page
+
+Show all available courses.
+
+Course Card should display:
+
+Course Name
+Description
+Teacher Name
+Course Fee
+View Details Button
+
+---
+
+6. Course Detail Page
+
+Display:
+
+Course Name
+Description
+Teacher
+Course Fee
+
+Add large button:
+
+Enroll Now
+
+---
+
+7. Enrollment Flow
+
+Courses Page
+→ Course Detail
+→ Enroll Now
+→ Payment Page
+
+---
+
+8. Payment Page
+
+Display:
+
+Course Name
+Course Fee
+QR Code Image
+
+Payment Options:
+
+Full Payment
+EMI Payment
+
+---
+
+9. EMI System
+
+EMI tenure must always be 6 months.
+
+Automatically calculate EMI.
+
+Example:
+
+Course fee = 4000
+
+Month 1 → 667
+Month 2 → 667
+Month 3 → 667
+Month 4 → 667
+Month 5 → 667
+Month 6 → 667
+
+---
+
+10. Payment Proof Upload
+
+Student must upload screenshot.
+
+Add buttons:
+
+Upload Screenshot
+Submit Payment
+
+After submission show message:
+
+"Payment submitted successfully. Please wait for admin confirmation."
+
+---
+
+11. Admin Payment Verification
+
+Create Admin page:
+
+Pending Payments
+
+Show:
+
+Student Name
+Course Name
+Amount
+Screenshot
+
+Buttons:
+
+Received
+Not Received
+
+If admin clicks Received:
+
+Student receives popup:
+
+"Congratulations! You are successfully enrolled in this course."
+
+---
+
+12. Push Notifications
+
+Use Expo Notifications.
+
+Send notifications for:
+
+Payment approved
+Enrollment confirmed
+New class scheduled
+
+---
+
+13. Live Classes Feature
+
+Teachers can create live sessions.
+
+Students see:
+
+Upcoming Classes
+Join Live Button
+
+Join button opens meeting link.
+
+---
+
+14. Attendance System
+
+Teachers can mark attendance.
+
+Students see:
+
+Attendance percentage
+Attendance history
+
+---
+
+15. Fee Management Screen
+
+Students see:
+
+Total Fee
+Paid Amount
+Remaining Balance
+EMI Payment History
+
+---
+
+16. Performance Optimization
+
+Use TanStack React Query to cache:
+
+Courses
+Students
+Batches
+Payments
+
+Add skeleton loaders and loading states.
+
+---
+
+17. Database Schema (Neon Postgres)
+
+Users Table
+id
+name
+email
+role (admin, teacher, student)
+
+Courses Table
+id
+title
+description
+teacher_id
+fee
+
+Enrollments Table
+id
+student_id
+course_id
+status
+
+Payments Table
+id
+student_id
+course_id
+amount
+screenshot_url
+status
+created_at
+
+Attendance Table
+id
+student_id
+course_id
+date
+status
+
+---
+
+18. Backend APIs
+
+Create APIs:
+
+POST /api/courses
+GET /api/courses
+POST /api/enroll
+POST /api/payment
+GET /api/payments
+POST /api/attendance
+GET /api/student-courses
+
+---
+
+19. Admin Analytics Dashboard
+
+Create analytics cards for admin dashboard:
+
+Total Students
+Total Teachers
+Total Courses
+Total Revenue
+Pending Payments
+
+Add charts:
+
+Monthly Revenue Chart
+Student Enrollment Growth
+Course Popularity
+
+---
+
+20. Student Progress Tracking
+
+Add a student progress system.
+
+Students should see:
+
+Courses enrolled
+Attendance percentage
+Completed classes
+Pending fees
+
+Teachers should see:
+
+Student performance summary.
+
+---
+
+21. Production Level Database Improvements
+
+Add:
+
+created_at timestamps
+updated_at timestamps
+foreign key relations
+indexes for performance
+
+---
+
+22. Remove Demo Login
+
+Remove demo login option from login and signup pages.
+
+---
+
+23. Ensure App Runs Smoothly
+
+Ensure the app runs correctly in Expo Go.
+
+Fix navigation issues and make UI fully responsive.

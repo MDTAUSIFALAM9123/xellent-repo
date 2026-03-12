@@ -1,0 +1,272 @@
+Build a modern coaching management web application called “Xellent Classes.”
+Use the following technology stack:
+Next.js (App Router)
+TypeScript
+Tailwind CSS
+Prisma
+REST APIs using Next.js API routes
+The application should be modern, responsive, and dashboard based.
+The system should support three user roles:
+Admin
+Student
+Teacher
+Authentication System
+Create a secure login and signup system.
+Roles
+Users should select role during signup.
+Admin
+Student
+Teacher
+Admin Security
+Admin login/signup must require a secret admin code.
+If the code is incorrect, admin account should not be created.
+Students and teachers can signup normally.
+Student Dashboard
+After login, the student should see a clean modern dashboard.
+Sidebar Menu
+Dashboard
+My Course
+Attendance
+Quiz Performance
+Fee Status
+Live Classes
+Profile
+Top Navbar
+Right side should contain:
+Notification icon
+Profile picture
+Clicking profile picture should open dropdown:
+Profile
+Settings
+Logout
+Student Dashboard Cards
+Enrolled Course Card
+Show:
+Course Name
+Subject
+Teacher Name
+Batch Name
+Current Class Card
+Show:
+Subject name
+Teacher name
+Time
+Example:
+Mathematics
+Teacher: Rahul Sir
+4:00 PM – 5:00 PM
+Next Class Card
+Show upcoming class:
+Subject
+Date
+Time
+Attendance Card
+Show two progress bars:
+Monthly Attendance
+Overall Attendance
+Example:
+Monthly: 85%
+Overall: 90%
+Quiz Performance Card
+Show:
+Total quizzes attempted
+Average score
+Last quiz score
+Fee Status Card
+Show:
+Status: Paid / Pending
+Last payment date
+Amount
+If fees are pending show Pay Now button.
+Fees Payment
+When student clicks Pay Now, show UPI payment section.
+Display a Google Pay / UPI QR Code.
+Students can scan the QR code and pay.
+Example QR should support UPI apps like:
+Google Pay
+PhonePe
+Paytm
+Admin should later mark the fee as Paid after verifying payment.
+Live Classes
+Add Live Classes section.
+Admin should be able to schedule live classes.
+Live classes should integrate with:
+Zoom
+Loom
+Class schedule should include:
+Subject
+Teacher
+Batch
+Date
+Time
+Meeting Link
+Students should see:
+Current class
+Next class
+Students should be able to click Join Class.
+Profile Page (Student)
+Show:
+Profile Photo
+Name
+Email
+Phone
+Course
+Batch
+Buttons:
+Edit Profile
+Logout
+Admin Dashboard
+Admin should have a complete coaching management dashboard.
+Admin Sidebar
+Dashboard
+Students
+Teachers
+Courses
+Batches
+Attendance
+Fees
+Live Classes
+Settings
+Admin Dashboard Analytics
+Display modern analytics cards:
+Total Students
+Total Teachers
+Total Fee Collection
+Paid Fees
+Pending Fees
+Active Batches
+Course Management
+Admin should be able to:
+Add Course
+Edit Course
+Delete Course
+Course form fields:
+Course Title
+Description
+Subject
+Course Content
+Student Management
+Admin should be able to:
+Add student
+View student
+Delete student
+Student table should show:
+Student Name
+Course
+Batch
+Attendance
+Fee Status
+Actions:
+View
+Edit
+Delete
+Teacher Management
+Admin should be able to:
+Add teacher
+Assign teacher to batch
+Track teacher attendance
+Batch Management
+Admin should be able to:
+Create batch
+Assign teacher
+Add students
+Batch card should display:
+Batch name
+Teacher name
+Student count
+Attendance System
+Admin should manage:
+Student Attendance
+Mark present / absent
+Show monthly report.
+Teacher Attendance
+Track teacher attendance daily.
+Live Class Scheduling
+Admin should be able to schedule classes.
+Fields:
+Subject
+Teacher
+Batch
+Date
+Time
+Zoom / Loom link
+Students dashboard should show current class and next class automatically.
+UI Design
+Use modern Tailwind dashboard UI.
+Design requirements:
+Sidebar navigation
+Rounded cards
+Soft shadows
+Minimal design
+Responsive layout
+Color theme suggestion:
+Primary: Indigo / Blue
+Background: Light gray
+Cards: White
+Database Structure (Prisma Models)
+Use Prisma ORM.
+User
+id
+name
+email
+password
+role (ADMIN / STUDENT / TEACHER)
+phone
+profileImage
+createdAt
+Course
+id
+title
+description
+subject
+content
+createdAt
+Batch
+id
+name
+courseId
+teacherId
+Enrollment
+id
+studentId
+courseId
+batchId
+Attendance
+id
+studentId
+date
+status
+TeacherAttendance
+id
+teacherId
+date
+status
+Fees
+id
+studentId
+amount
+status (PAID / PENDING)
+paidAt
+Quiz
+id
+title
+courseId
+QuizResult
+id
+studentId
+quizId
+score
+ClassSchedule
+id
+subject
+teacherId
+batchId
+date
+time
+meetingLink
+Additional Requirements
+Use Prisma migrations
+Use secure authentication
+Protect admin routes
+Use reusable components
+Write clean scalable code
